@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Educacional – Segurança Wi‑Fi</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#e5e7eb;margin:0}
+    .wrap{max-width:900px;margin:40px auto;padding:24px}
+    h1{font-size:28px;margin-bottom:8px}
+    p{color:#cbd5f5}
+    .card{background:#020617;border:1px solid #1f2937;border-radius:12px;padding:16px;margin-top:16px}
+    label{display:block;margin-top:12px}
+    input,select,button,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #1f2937;background:#020617;color:#e5e7eb}
+    button{margin-top:16px;cursor:pointer}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .log{height:160px;overflow:auto;background:#020617;border:1px solid #1f2937;border-radius:8px;padding:10px;font-family:monospace}
+    .ok{color:#22c55e}
+    .warn{color:#f59e0b}
+    .bad{color:#ef4444}
+    footer{opacity:.7;margin-top:24px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Simulador Educacional de Segurança Wi‑Fi</h1>
+    <p>⚠️ Este site <strong>não quebra senhas reais</strong>. Ele simula processos para estudo de <em>defesa</em> e boas práticas, apenas para redes que você possui ou tem autorização.</p>
+
+    <div class="card">
+      <h2>Selecionar Rede (Simulado)</h2>
+      <div class="row">
+        <div>
+          <label>BSSID</label>
+          <input id="bssid" value="54:52:84:8B:5F:EC" />
+        </div>
+        <div>
+          <label>Canal</label>
+          <select id="channel">
+            <option>Auto</option>
+            <option>1</option><option>6</option><option>11</option>
+          </select>
+        </div>
+      </div>
+      <label>Método (Educacional)</label>
+      <select id="method">
+        <option>Auditoria de força da senha (simulação)</option>
+        <option>Checklist de hardening (recomendado)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Opções de Busca</h2>
+      <label>Fonte de palavras (simulada)</label>
+      <select id="source">
+        <option>Wordlist comum</option>
+        <option>Palavras do dicionário</option>
+        <option>Padrões fracos conhecidos</option>
+      </select>
+      <label>Notas</label>
+      <textarea placeholder="Ex.: verificar WPA2/WPA3, WPS desativado, senha forte"></textarea>
+      <button onclick="start()">Iniciar Simulação</button>
+    </div>
+
+    <div class="card">
+      <h2>Log</h2>
+      <div id="log" class="log"></div>
+    </div>
+
+    <footer>
+      <p>Uso responsável. Para aprender de verdade: estude WPA2/WPA3, desative WPS, use senhas longas, firmware atualizado.</p>
+    </footer>
+  </div>
+
+  <script>
+    const log = (msg, cls='') => {
+      const d = document.createElement('div'); d.textContent = msg; if(cls) d.className = cls;
+      document.getElementById('log').appendChild(d);
+      document.getElementById('log').scrollTop = 999999;
+    }
+    function start(){
+      document.getElementById('log').innerHTML='';
+      log('Inicializando auditoria simulada...', 'warn');
+      const steps = [
+        'Validando autorização do laboratório...',
+        'Identificando protocolo (WPA2/WPA3)...',
+        'Checando WPS (simulado)...',
+        'Testando força de senha (simulação)...',
+        'Gerando recomendações...'
+      ];
+      let i=0;
+      const t = setInterval(()=>{
+        if(i<steps.length){ log(steps[i]); i++; }
+        else{ clearInterval(t); log('Nenhuma senha real foi testada. Auditoria finalizada.', 'ok'); }
+      }, 600);
+    }
+  </script>
+</body>
+</html>
